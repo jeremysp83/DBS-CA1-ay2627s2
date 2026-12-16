@@ -18,3 +18,21 @@ count(*) from
 
 )
 select 
+
+;
+
+--this is the one to get the list of eligible items for the user to review
+create or replace function getEligible(id as int)
+returns table(
+--we wanna return the id of the product as well as the name
+id int,
+name varchar(255)
+)
+AS $$
+BEGIN
+    --make a temporary table of all the eligible product ids for reviewing
+    create table #temp(
+    ids int)
+    --so now we have a temporary table the next thing we need to do is properly make it 
+    return query select id,name from public.product p where 
+END
