@@ -15,7 +15,7 @@ async function getReviewable() {
     const data = await res.json();
     if (data.success) {
       allProducts = data.products;
-      renderProducts(allProducts);
+      loadList(allProducts);
     } else {
       showError(data.message);
     }
@@ -25,4 +25,8 @@ async function getReviewable() {
 }
 
 //uh so what was i even planning on doing here i dont really remember but thats ok because i said its ok
-// anyway we need to make a form for the creation of a review
+
+async function loadList(list) {
+  
+}
+
